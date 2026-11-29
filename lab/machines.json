@@ -1,0 +1,635 @@
+[
+  {
+    "id": "polishing",
+    "catalog_no": 1,
+    "name": "Automated Polishing Machine",
+    "model": "Bainpol Auto",
+    "maker": "Chennai Metco",
+    "category": "Metallurgical",
+    "status": "op",
+    "manual_pdf": "manuals/polishing.pdf",
+    "manual_text": "manuals/text/polishing.txt",
+    "quickstart": "lab/quickstart/polishing.md",
+    "agent": "eng-polishing",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": null,
+      "file": null
+    },
+    "notes": "Simulation removed from the site (commit 8c6279d)."
+  },
+  {
+    "id": "molding",
+    "catalog_no": 2,
+    "name": "Specimen Mounting Press",
+    "model": "Bainmount Twin H Auto",
+    "maker": "Chennai Metco",
+    "category": "Metallurgical",
+    "status": "op",
+    "manual_pdf": "manuals/molding.pdf",
+    "manual_text": "manuals/text/molding.txt",
+    "quickstart": "lab/quickstart/molding.md",
+    "agent": "eng-molding",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": null,
+      "file": null
+    },
+    "notes": "Simulation removed from the site."
+  },
+  {
+    "id": "vickers",
+    "catalog_no": 3,
+    "name": "Vickers / Microhardness Testing System",
+    "model": "Econommet VH-50MDX",
+    "maker": "Chennai Metco",
+    "category": "Metallurgical",
+    "status": "op",
+    "manual_pdf": "manuals/vickers.pdf",
+    "manual_text": "manuals/text/vickers.txt",
+    "quickstart": "lab/quickstart/vickers.md",
+    "agent": "eng-vickers",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": null,
+      "file": null
+    },
+    "notes": "Simulation removed (commit b9c1606)."
+  },
+  {
+    "id": "cutting",
+    "catalog_no": 4,
+    "name": "Metallographic Abrasive Cutting Machine",
+    "model": "Baincut-HSS Plus",
+    "maker": "Chennai Metco",
+    "category": "Metallurgical",
+    "status": "op",
+    "manual_pdf": "manuals/cutting.pdf",
+    "manual_text": "manuals/text/cutting.txt",
+    "quickstart": "lab/quickstart/cutting.md",
+    "agent": "eng-cutting",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": null,
+      "file": null
+    },
+    "notes": "Manual is a 7-page extract (operation and touch screen only)."
+  },
+  {
+    "id": "furnace",
+    "catalog_no": 5,
+    "name": "Laboratory Muffle Furnace",
+    "model": "Omron E5CC-T controller",
+    "maker": "Omron",
+    "category": "Metallurgical",
+    "status": "maint",
+    "manual_pdf": "manuals/furnace.pdf",
+    "manual_text": "manuals/text/furnace.txt",
+    "quickstart": "lab/quickstart/furnace.md",
+    "agent": "eng-furnace",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": null,
+      "file": null
+    },
+    "notes": "Only the temperature controller manual exists; no furnace manual."
+  },
+  {
+    "id": "utm",
+    "catalog_no": 8,
+    "name": "MTS Universal Testing Machine",
+    "model": "MTS Exceed Series 40",
+    "maker": "MTS",
+    "category": "Material Testing",
+    "status": "op",
+    "manual_pdf": "manuals/utm.pdf",
+    "manual_text": "manuals/text/utm.txt",
+    "quickstart": "lab/quickstart/utm.md",
+    "agent": "eng-utm",
+    "sim": {
+      "lab_def_id": "utm",
+      "bench_id": "tensile",
+      "file": "manual-sim/dev_materials.js"
+    },
+    "notes": ""
+  },
+  {
+    "id": "impact",
+    "catalog_no": 9,
+    "name": "Pendulum Impact Testing Machine (Charpy / Izod)",
+    "model": "PIT452G",
+    "maker": "WANCE",
+    "category": "Material Testing",
+    "status": "op",
+    "manual_pdf": "manuals/impact.pdf",
+    "manual_text": "manuals/text/impact.txt",
+    "quickstart": "lab/quickstart/impact.md",
+    "agent": "eng-impact",
+    "sim": {
+      "lab_def_id": "charpy",
+      "bench_id": "charpy",
+      "file": "manual-sim/dev_materials.js"
+    },
+    "notes": ""
+  },
+  {
+    "id": "torsion",
+    "catalog_no": 10,
+    "name": "Torsion Test Apparatus",
+    "model": "HST22",
+    "maker": "PA Hilton",
+    "category": "Solid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/torsion.pdf",
+    "manual_text": "manuals/text/torsion.txt",
+    "quickstart": "lab/quickstart/torsion.md",
+    "agent": "eng-torsion",
+    "sim": {
+      "lab_def_id": "torsion",
+      "bench_id": "torsion",
+      "file": "manual-sim/dev_materials.js"
+    },
+    "notes": "Second scan of the same manual: torsion.pdf (upside down)."
+  },
+  {
+    "id": "fatigue",
+    "catalog_no": 11,
+    "name": "Rotating Fatigue Testing Machine",
+    "model": "HSM19D",
+    "maker": "PA Hilton",
+    "category": "Solid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/fatigue.pdf",
+    "manual_text": "manuals/text/fatigue.txt",
+    "quickstart": "lab/quickstart/fatigue.md",
+    "agent": "eng-fatigue",
+    "sim": {
+      "lab_def_id": "hsm19d",
+      "bench_id": "fatigue",
+      "file": "manual-sim/dev_materials.js"
+    },
+    "notes": ""
+  },
+  {
+    "id": "truss",
+    "catalog_no": 12,
+    "name": "Forces in a Truss Apparatus",
+    "model": "HST17",
+    "maker": "PA Hilton",
+    "category": "Solid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/truss.pdf",
+    "manual_text": "manuals/text/truss.txt",
+    "quickstart": "lab/quickstart/truss.md",
+    "agent": "eng-truss",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": null,
+      "file": null
+    },
+    "notes": ""
+  },
+  {
+    "id": "tbeam",
+    "catalog_no": 13,
+    "name": "Bending Stress in a Beam Apparatus",
+    "model": "HST20",
+    "maker": "PA Hilton",
+    "category": "Solid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/tbeam.pdf",
+    "manual_text": "manuals/text/tbeam.txt",
+    "quickstart": "lab/quickstart/tbeam.md",
+    "agent": "eng-tbeam",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": null,
+      "file": null
+    },
+    "notes": "Scan is incomplete (15 pages); the procedure page is missing."
+  },
+  {
+    "id": "sm1005",
+    "catalog_no": 14,
+    "name": "Buckling Test Apparatus",
+    "model": "SM1005",
+    "maker": "TecQuipment",
+    "category": "Solid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/sm1005.pdf",
+    "manual_text": "manuals/text/sm1005.txt",
+    "quickstart": "lab/quickstart/sm1005.md",
+    "agent": "eng-sm1005",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": "buckling",
+      "file": "bench.html"
+    },
+    "notes": ""
+  },
+  {
+    "id": "sm1004",
+    "catalog_no": 15,
+    "name": "Beam Apparatus",
+    "model": "SM1004",
+    "maker": "TecQuipment",
+    "category": "Solid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/sm1004.pdf",
+    "manual_text": "manuals/text/sm1004.txt",
+    "quickstart": "lab/quickstart/sm1004.md",
+    "agent": "eng-sm1004",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": "beams",
+      "file": "bench.html"
+    },
+    "notes": ""
+  },
+  {
+    "id": "sts8",
+    "catalog_no": 16,
+    "name": "Pin-Jointed Frameworks Apparatus",
+    "model": "STS8",
+    "maker": "TecQuipment",
+    "category": "Solid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/sts8.pdf",
+    "manual_text": "manuals/text/sts8.txt",
+    "quickstart": "lab/quickstart/sts8.md",
+    "agent": "eng-sts8",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": "frameworks",
+      "file": "bench.html"
+    },
+    "notes": ""
+  },
+  {
+    "id": "gt100",
+    "catalog_no": 17,
+    "name": "Turbojet Engine Test Rig",
+    "model": "GT100",
+    "maker": "TecQuipment",
+    "category": "Thermodynamics",
+    "status": "out",
+    "manual_pdf": "manuals/gt100.pdf",
+    "manual_text": "manuals/text/gt100.txt",
+    "quickstart": "lab/quickstart/gt100.md",
+    "agent": "eng-gt100",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": "gt100",
+      "file": "bench.html"
+    },
+    "notes": "Catalog status: out of service."
+  },
+  {
+    "id": "td1060v",
+    "catalog_no": 18,
+    "name": "Thermal Power Plant with Steam Turbine",
+    "model": "TD1060V",
+    "maker": "TecQuipment",
+    "category": "Thermodynamics",
+    "status": "op",
+    "manual_pdf": "manuals/td1060v.pdf",
+    "manual_text": "manuals/text/td1060v.txt",
+    "quickstart": "lab/quickstart/td1060v.md",
+    "agent": "eng-td1060v",
+    "sim": {
+      "lab_def_id": "td1060v",
+      "bench_id": "td1060v",
+      "file": "manual-sim/dev_thermo.js"
+    },
+    "notes": "STEAM TURBINE - Copy.pdf is a shorter 36-page version."
+  },
+  {
+    "id": "ec1501",
+    "catalog_no": 19,
+    "name": "Refrigeration / Heat Pump Training System",
+    "model": "EC1501",
+    "maker": "TecQuipment",
+    "category": "Thermodynamics",
+    "status": "op",
+    "manual_pdf": "manuals/ec1501.pdf",
+    "manual_text": "manuals/text/ec1501.txt",
+    "quickstart": "lab/quickstart/ec1501.md",
+    "agent": "eng-ec1501",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": "ec1501",
+      "file": "bench.html"
+    },
+    "notes": "The lab unit is the EC1501 air conditioning trainer (confirmed by Amr)."
+  },
+  {
+    "id": "td360",
+    "catalog_no": 20,
+    "name": "Heat Exchanger Service Module",
+    "model": "TD360",
+    "maker": "TecQuipment",
+    "category": "Thermodynamics",
+    "status": "op",
+    "manual_pdf": "manuals/td360.pdf",
+    "manual_text": "manuals/text/td360.txt",
+    "quickstart": "lab/quickstart/td360.md",
+    "agent": "eng-td360",
+    "sim": {
+      "lab_def_id": "td360",
+      "bench_id": "td360",
+      "file": "manual-sim/dev_thermo.js"
+    },
+    "notes": ""
+  },
+  {
+    "id": "td1002",
+    "catalog_no": 21,
+    "name": "Heat Transfer Experiment Base Unit",
+    "model": "TD1002",
+    "maker": "TecQuipment",
+    "category": "Thermodynamics",
+    "status": "op",
+    "manual_pdf": "manuals/td1002.pdf",
+    "manual_text": "manuals/text/td1002.txt",
+    "quickstart": "lab/quickstart/td1002.md",
+    "agent": "eng-td1002",
+    "sim": {
+      "lab_def_id": "td1002",
+      "bench_id": "td1002",
+      "file": "manual-sim/dev_thermo.js"
+    },
+    "notes": "Student version: TD1002 Heat Transfer_student.pdf."
+  },
+  {
+    "id": "ce111",
+    "catalog_no": 23,
+    "name": "CE111 PLC Process Trainer (with CE123 PLC Trainer)",
+    "model": "CE111 + CE123",
+    "maker": "TecQuipment",
+    "category": "Fluid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/ce111.pdf",
+    "manual_text": "manuals/text/ce111.txt",
+    "quickstart": "lab/quickstart/ce111.md",
+    "agent": "eng-ce111",
+    "sim": {
+      "lab_def_id": "ce111",
+      "bench_id": "plc",
+      "file": "manual-sim/dev_plc.js"
+    },
+    "notes": "Second manual: CE123 PLC Trainer User Guide (uploads/hearth/854300cf-...).",
+    "manual_pdf_extra": "manuals/ce123.pdf",
+    "manual_text_extra": "manuals/text/ce123.txt"
+  },
+  {
+    "id": "ce117",
+    "catalog_no": 25,
+    "name": "CE117 Process Trainer",
+    "model": "CE117",
+    "maker": "TecQuipment",
+    "category": "Fluid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/ce117.pdf",
+    "manual_text": "manuals/text/ce117.txt",
+    "quickstart": "lab/quickstart/ce117.md",
+    "agent": "eng-ce117",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": "ce117",
+      "file": "bench.html"
+    },
+    "notes": ""
+  },
+  {
+    "id": "h52",
+    "catalog_no": 26,
+    "name": "Series and Parallel Pumps Apparatus",
+    "model": "H52",
+    "maker": "TecQuipment",
+    "category": "Fluid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/h52.pdf",
+    "manual_text": "manuals/text/h52.txt",
+    "quickstart": "lab/quickstart/h52.md",
+    "agent": "eng-h52",
+    "sim": {
+      "lab_def_id": "h52",
+      "bench_id": "h52",
+      "file": "manual-sim/dev_h52.js"
+    },
+    "notes": ""
+  },
+  {
+    "id": "h16",
+    "catalog_no": 27,
+    "name": "H16 Losses in Pipe Systems",
+    "model": "H16",
+    "maker": "TecQuipment",
+    "category": "Fluid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/h16.pdf",
+    "manual_text": "manuals/text/h16.txt",
+    "quickstart": "lab/quickstart/h16.md",
+    "agent": "eng-h16",
+    "sim": {
+      "lab_def_id": "h16",
+      "bench_id": "h16",
+      "file": "manual-sim/dev_fluids.js"
+    },
+    "notes": "Runs on the H1F bench."
+  },
+  {
+    "id": "h314",
+    "catalog_no": 28,
+    "name": "Hydrostatics and Properties of Fluids Apparatus",
+    "model": "H314 + H314b",
+    "maker": "TecQuipment",
+    "category": "Fluid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/h314.pdf",
+    "manual_text": "manuals/text/h314.txt",
+    "quickstart": "lab/quickstart/h314.md",
+    "agent": "eng-h314",
+    "sim": {
+      "lab_def_id": "h314",
+      "bench_id": "h314",
+      "file": "manual-sim/dev_fluids.js"
+    },
+    "notes": "Second manual: Hare's Tube H314b User Guide 1219.pdf (sim id h314b).",
+    "manual_pdf_extra": "manuals/h314b.pdf",
+    "manual_text_extra": "manuals/text/h314b.txt"
+  },
+  {
+    "id": "h11",
+    "catalog_no": 29,
+    "name": "Centre of Pressure Apparatus",
+    "model": "H11",
+    "maker": "TecQuipment",
+    "category": "Fluid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/h11.pdf",
+    "manual_text": "manuals/text/h11.txt",
+    "quickstart": "lab/quickstart/h11.md",
+    "agent": "eng-h11",
+    "sim": {
+      "lab_def_id": "h11",
+      "bench_id": "h11",
+      "file": "manual-sim/dev_fluids.js"
+    },
+    "notes": ""
+  },
+  {
+    "id": "h5",
+    "catalog_no": 30,
+    "name": "Flow Measurement / Multi-Tube Manometer Apparatus",
+    "model": "H5 Venturi Meter",
+    "maker": "TecQuipment",
+    "category": "Fluid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/h5.pdf",
+    "manual_text": "manuals/text/h5.txt",
+    "quickstart": "lab/quickstart/h5.md",
+    "agent": "eng-h5",
+    "sim": {
+      "lab_def_id": "venturi",
+      "bench_id": "bernoulli",
+      "file": "manual-sim/dev_fluids.js"
+    },
+    "notes": "Runs on the H1F bench. Student copies: H5 - Copy / H5 - Student."
+  },
+  {
+    "id": "mfs",
+    "catalog_no": 31,
+    "name": "Rotor Dynamics / Balancing Training Rig",
+    "model": "Machinery Fault Simulator",
+    "maker": "SpectraQuest",
+    "category": "Vibration",
+    "status": "op",
+    "manual_pdf": "manuals/mfs.pdf",
+    "manual_text": "manuals/text/mfs.txt",
+    "quickstart": "lab/quickstart/mfs.md",
+    "agent": "eng-mfs",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": "whirling",
+      "file": "bench.html"
+    },
+    "notes": ""
+  },
+  {
+    "id": "tm1016v",
+    "catalog_no": 32,
+    "name": "Free and Forced Vibration Apparatus",
+    "model": "TM1016V",
+    "maker": "TecQuipment",
+    "category": "Vibration",
+    "status": "op",
+    "manual_pdf": "manuals/tm1016v.pdf",
+    "manual_text": "manuals/text/tm1016v.txt",
+    "quickstart": "lab/quickstart/tm1016v.md",
+    "agent": "eng-tm1016v",
+    "sim": {
+      "lab_def_id": "tm1016v",
+      "bench_id": "tm1016v",
+      "file": "manual-sim/dev_thermo.js"
+    },
+    "notes": ""
+  },
+  {
+    "id": "h1f",
+    "catalog_no": null,
+    "name": "Digital Hydraulic Bench",
+    "model": "H1F",
+    "maker": "TecQuipment",
+    "category": "Fluid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/h1f.pdf",
+    "manual_text": "manuals/text/h1f.txt",
+    "quickstart": "lab/quickstart/h1f.md",
+    "agent": "eng-h1f",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": null,
+      "file": null
+    },
+    "notes": "Not in the catalog; supplies H5, H8, H16 and H215."
+  },
+  {
+    "id": "h8",
+    "catalog_no": null,
+    "name": "Impact of a Jet",
+    "model": "H8",
+    "maker": "TecQuipment",
+    "category": "Fluid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/h8.pdf",
+    "manual_text": "manuals/text/h8.txt",
+    "quickstart": "lab/quickstart/h8.md",
+    "agent": "eng-h8",
+    "sim": {
+      "lab_def_id": "h8",
+      "bench_id": "h8",
+      "file": "manual-sim/dev_fluids.js"
+    },
+    "notes": "Not in the catalog; runs on the H1F bench."
+  },
+  {
+    "id": "h215",
+    "catalog_no": null,
+    "name": "Osborne Reynolds Apparatus",
+    "model": "H215",
+    "maker": "TecQuipment",
+    "category": "Fluid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/h215.pdf",
+    "manual_text": "manuals/text/h215.txt",
+    "quickstart": "lab/quickstart/h215.md",
+    "agent": "eng-h215",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": "h215",
+      "file": "bench.html"
+    },
+    "notes": "Not in the catalog."
+  },
+  {
+    "id": "h2",
+    "catalog_no": null,
+    "name": "Stability of a Floating Body",
+    "model": "H2",
+    "maker": "TecQuipment",
+    "category": "Fluid Mechanics",
+    "status": "op",
+    "manual_pdf": "manuals/h2.pdf",
+    "manual_text": "manuals/text/h2.txt",
+    "quickstart": "lab/quickstart/h2.md",
+    "agent": "eng-h2",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": null,
+      "file": null
+    },
+    "notes": "Not in the catalog."
+  },
+  {
+    "id": "microscope",
+    "catalog_no": null,
+    "name": "Inverted Metallurgical Microscope",
+    "model": "Metscope Pro MI02",
+    "maker": "Chennai Metco",
+    "category": "Metallurgical",
+    "status": "op",
+    "manual_pdf": "manuals/microscope.pdf",
+    "manual_text": "manuals/text/microscope.txt",
+    "quickstart": "lab/quickstart/microscope.md",
+    "agent": "eng-microscope",
+    "sim": {
+      "lab_def_id": null,
+      "bench_id": null,
+      "file": null
+    },
+    "notes": "Not in the catalog. Second part: micrometer1.pdf.",
+    "manual_pdf_extra": "manuals/microscope-2.pdf",
+    "manual_text_extra": "manuals/text/microscope-2.txt"
+  }
+]
