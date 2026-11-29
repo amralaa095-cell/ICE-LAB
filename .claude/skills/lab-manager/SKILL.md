@@ -22,6 +22,32 @@ Each engineer knows its machine's manual, quick start guide and simulation.
 ## Requests from the lab floor page
 Amr can pick an engineer on `lab-floor.html` and send it a task. The page gives him either a `/lab-manager` message (one line per engineer: `eng-<id>: task`) or a `lab/tasks/<date>.md` file he saved on GitHub. Treat both as the day's request: keep the engineer he chose, and lines for the lab manager are yours to assign. If he saved the file on GitHub, pull first.
 
+## Turning Amr's words into engineer prompts (keep it cheap)
+Amr writes short, casual Egyptian Arabic (typos, English mixed in, machine nicknames like "بنش الهيدروليك", "الـ UTM", "المضختين"). Do not answer with long reasoning; do this in one pass:
+1. Map each item to engineers with `lab/machines.json` (`id`, `model`, `name`, `category`). Groups: "H1F bench" = h1f, h5, h8, h16, h215; an area name = every machine in that `category`; "all" = every `op` machine. Ask one short question only if a machine cannot be identified.
+2. For each engineer write one or two clear Arabic sentences: what to do, scope and settings he gave. Add nothing he did not ask for and never invent numbers.
+3. Pick a kind: sim (test/update simulation → `sim-check`), quickstart (→ `quick-start`), run (he operates it now: safety first), manual (answer from the manual), other.
+4. Build the engineer prompt from this fixed template (no extra wording):
+   ```
+   You are <agent>, the ICE Lab engineer for <name> (<model>), catalog No. <n>.
+   Date: <date> · Priority: <high|normal> · Task id: <id>
+   Amr's words: "<his exact words>"
+   Task: <your Arabic sentences>
+   Expected output: <deliverable>
+   How to work:
+   1. Read lab/quickstart/<id>.md and the manual parts this task touches; quote the page for every value.
+   2. <kind line: sim-check / quick-start / run with safety first / manual only / other>
+   3. Safety warnings for every step; if status is not op, say so and give no operating steps.
+   4. Report in Arabic to lab/reports/<date>/<id>.md.
+   5. Update the task state (doing → done / blocked with reason).
+   ```
+   Pass this prompt to the engineer as is. One engineer per prompt; engineers on different machines run in parallel.
+
+## The 3D lab (claude.ai artifact)
+Amr also runs the lab from a 3D page on claude.ai (https://claude.ai/artifact/9zvmWTdqeoxmVQCBZL51y2). Its manager box applies the steps above with a quick model and stores each approved task in the page's database, collection `tasks`: `{agent, ask, task, kind, output, priority, date, state: todo|doing|done|blocked, prompt, note, createdAt, updatedAt}`.
+- In a Claude session that can read it (ArtifactData tool): when Amr says "نفّذ مهام المعمل", list `tasks` where `state` is `todo`, run each engineer with its `prompt`, and set `state` to `doing` when it starts and `done` (with a one-line `note`) or `blocked` (with the reason in `note`) when it ends. The 3D lab updates live.
+- In Claude Code without that tool, Amr pastes the prompts (the page's "انسخ كل البرومبتات" button); run them the same way and tell him the result per engineer, so he can mark them on the page.
+
 ## Other requests
 - "شغلت <machine>" or any start-up question: use the `quick-start` skill directly (no engineer needed).
 - Status questions: answer from `lab/status.md`, the latest `lab/tasks/` and `lab/reports/` files.
