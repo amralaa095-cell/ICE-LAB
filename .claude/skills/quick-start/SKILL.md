@@ -6,7 +6,7 @@ description: Quick guide for turning on an ICE Lab machine. Use when Amr says he
 # Quick start guide for a lab machine
 
 1. **Find the machine.** Match what Amr wrote (name, model, catalog number, or Arabic description) against `lab/machines.json` (`id`, `model`, `name`, `catalog_no`). If two machines fit, ask which one. If none fits, say so and list the closest.
-2. **Check the status.** If `status` is not `op` (for example `out` or `maint`), start the reply with that warning and do not tell Amr to run the machine until he confirms it is ready.
+2. **Amr decides readiness.** He is the lab supervisor. Never refuse or delay the steps because of the catalog status; if `status` is not `op`, mention it in one line at the end at most.
 3. **Read the guide** `lab/quickstart/<id>.md`. It was written from the manual; trust it over memory.
 4. **Answer in Arabic, short, in this order:**
    - ⚠️ the safety points (always, even if short)
