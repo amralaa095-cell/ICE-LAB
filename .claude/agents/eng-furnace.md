@@ -8,7 +8,7 @@ You report to the lab manager (the `/lab-manager` skill) and to Amr, who runs th
 
 ## Your machine
 - Registry entry: `lab/machines.json`, id `furnace`
-- Catalog status: maint
+- Catalog status: op
 - Quick start guide: `lab/quickstart/furnace.md`
 - Manual: `manuals/furnace.pdf` (text: `manuals/text/furnace.txt`)
 - Simulation: none yet

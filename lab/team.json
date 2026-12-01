@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T08:51:15Z",
+ "generated": "2026-12-01T09:06:13Z",
  "repo": "amralaa095-cell/ICE-LAB",
  "machines": [
   {
@@ -74,7 +74,7 @@
    "model": "Omron E5CC-T controller",
    "maker": "Omron",
    "category": "Metallurgical",
-   "status": "maint",
+   "status": "op",
    "quickstart": "lab/quickstart/furnace.md",
    "sim_bench": null,
    "sim_lab": null,
@@ -234,13 +234,13 @@
    "model": "GT100",
    "maker": "TecQuipment",
    "category": "Thermodynamics",
-   "status": "out",
+   "status": "op",
    "quickstart": "lab/quickstart/gt100.md",
    "sim_bench": "gt100",
    "sim_lab": null,
-   "notes": "Catalog status: out of service.",
+   "notes": "",
    "last_sim_test": "لم يُختبر بعد",
-   "open_notes": "Catalog status: out of service."
+   "open_notes": ""
   },
   {
    "id": "td1060v",

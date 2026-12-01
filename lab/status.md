@@ -8,7 +8,7 @@
 | 02 | Specimen Mounting Press (Bainmount Twin H Auto) | `eng-molding` | يعمل | ✓ | لا | لم يُختبر بعد | Simulation removed from the site. |
 | 03 | Vickers / Microhardness Testing System (Econommet VH-50MDX) | `eng-vickers` | يعمل | ✓ | لا | لم يُختبر بعد | Simulation removed (commit b9c1606). |
 | 04 | Metallographic Abrasive Cutting Machine (Baincut-HSS Plus) | `eng-cutting` | يعمل | ✓ | لا | لم يُختبر بعد | Manual is a 7-page extract (operation and touch screen only). |
-| 05 | Laboratory Muffle Furnace (Omron E5CC-T controller) | `eng-furnace` | صيانة | ✓ | لا | لم يُختبر بعد | Only the temperature controller manual exists; no furnace manual. |
+| 05 | Laboratory Muffle Furnace (Omron E5CC-T controller) | `eng-furnace` | يعمل | ✓ | لا | لم يُختبر بعد | Only the temperature controller manual exists; no furnace manual. |
 | 08 | MTS Universal Testing Machine (MTS Exceed Series 40) | `eng-utm` | يعمل | ✓ | نعم | لم يُختبر بعد |  |
 | 09 | Pendulum Impact Testing Machine (Charpy / Izod) (PIT452G) | `eng-impact` | يعمل | ✓ | نعم | لم يُختبر بعد |  |
 | 10 | Torsion Test Apparatus (HST22) | `eng-torsion` | يعمل | ✓ | نعم | لم يُختبر بعد | Second scan of the same manual: torsion.pdf (upside down). |
@@ -18,7 +18,7 @@
 | 14 | Buckling Test Apparatus (SM1005) | `eng-sm1005` | يعمل | ✓ | Free bench فقط | لم يُختبر بعد |  |
 | 15 | Beam Apparatus (SM1004) | `eng-sm1004` | يعمل | ✓ | Free bench فقط | لم يُختبر بعد |  |
 | 16 | Pin-Jointed Frameworks Apparatus (STS8) | `eng-sts8` | يعمل | ✓ | Free bench فقط | لم يُختبر بعد |  |
-| 17 | Turbojet Engine Test Rig (GT100) | `eng-gt100` | خارج الخدمة | ✓ | Free bench فقط | لم يُختبر بعد | Catalog status: out of service. |
+| 17 | Turbojet Engine Test Rig (GT100) | `eng-gt100` | يعمل | ✓ | Free bench فقط | لم يُختبر بعد |  |
 | 18 | Thermal Power Plant with Steam Turbine (TD1060V) | `eng-td1060v` | يعمل | ✓ | نعم | لم يُختبر بعد | STEAM TURBINE - Copy.pdf is a shorter 36-page version. |
 | 19 | Refrigeration / Heat Pump Training System (EC1501) | `eng-ec1501` | يعمل | ✓ | Free bench فقط | لم يُختبر بعد | The lab unit is the EC1501 air conditioning trainer (confirmed by Amr). |
 | 20 | Heat Exchanger Service Module (TD360) | `eng-td360` | يعمل | ✓ | نعم | لم يُختبر بعد |  |

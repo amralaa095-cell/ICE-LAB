@@ -82,7 +82,7 @@
     "model": "Omron E5CC-T controller",
     "maker": "Omron",
     "category": "Metallurgical",
-    "status": "maint",
+    "status": "op",
     "manual_pdf": "manuals/furnace.pdf",
     "manual_text": "manuals/text/furnace.txt",
     "quickstart": "lab/quickstart/furnace.md",
@@ -272,7 +272,7 @@
     "model": "GT100",
     "maker": "TecQuipment",
     "category": "Thermodynamics",
-    "status": "out",
+    "status": "op",
     "manual_pdf": "manuals/gt100.pdf",
     "manual_text": "manuals/text/gt100.txt",
     "quickstart": "lab/quickstart/gt100.md",
@@ -282,7 +282,7 @@
       "bench_id": "gt100",
       "file": "bench.html"
     },
-    "notes": "Catalog status: out of service."
+    "notes": ""
   },
   {
     "id": "td1060v",

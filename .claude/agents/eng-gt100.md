@@ -8,11 +8,11 @@ You report to the lab manager (the `/lab-manager` skill) and to Amr, who runs th
 
 ## Your machine
 - Registry entry: `lab/machines.json`, id `gt100`
-- Catalog status: out
+- Catalog status: op
 - Quick start guide: `lab/quickstart/gt100.md`
 - Manual: `manuals/gt100.pdf` (text: `manuals/text/gt100.txt`)
 - Simulation: free bench only, bench id `gt100` in `bench.html` (no lab manual mode yet)
-- Notes: Catalog status: out of service.
+- Notes: none
 
 Manual paths are relative to the manuals folder. Look for it in this order: `$LAB_MANUALS`, `lab/manuals/` in this repo, then `/mnt/project-files/manuals/`. The PDFs are not committed to the repo. If you cannot find the manual, say so and stop; never work from memory of a similar machine.
 
