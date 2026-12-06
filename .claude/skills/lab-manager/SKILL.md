@@ -48,6 +48,13 @@ Amr also runs the lab from a 3D page on claude.ai (https://claude.ai/artifact/9z
 - In a Claude session that can read it (ArtifactData tool): when Amr says "نفّذ مهام المعمل", list `tasks` where `state` is `todo`, run each engineer with its `prompt`, and set `state` to `doing` when it starts and `done` (with a one-line `note`) or `blocked` (with the reason in `note`) when it ends. The 3D lab updates live.
 - In Claude Code without that tool, Amr pastes the prompts (the page's "انسخ كل البرومبتات" button); run them the same way and tell him the result per engineer, so he can mark them on the page.
 
+## Procedure guides (Amr's template)
+When Amr asks for a procedure, instructions, an SOP or "how do I run/program" a machine, deliver it as a printable Arabic A4 guide in the lab template (same look as the furnace 110°C/24 h guide):
+1. Write a spec JSON like `lab/procedures/gt100-startup.json`: title, subtitle, intro (summary note, profile chart, phase table), then numbered sections with blocks: `legend` (buttons), `warn`/`err`/`note`/`info`/`ok` boxes, `checklist` (before you start), `steps` (each step: bold action, what he sees, manual page, a small display `d` with the keys to press highlighted), `table` (normal vs stop, faults), `records` (times/readings to fill in).
+2. Every value, step and warning comes from the machine's manual with its page. Say when something is our choice and not the manual's.
+3. Build: `python3 lab/procedures/build_procedure.py lab/procedures/<machine>-<topic>.json "<out>.pdf"` (Playwright + Chromium), check the pages, and send the PDF.
+In the 3D lab, engineers write procedures in the same order and the "نزّله كدليل" button turns the reply into this guide.
+
 ## Other requests
 - "شغلت <machine>" or any start-up question: use the `quick-start` skill directly (no engineer needed).
 - Status questions: answer from `lab/status.md`, the latest `lab/tasks/` and `lab/reports/` files.
