@@ -2,7 +2,8 @@
 Usage: python3 build_procedure.py spec.json out.pdf   (needs Playwright + Chromium for PDF)
 Spec format: see gt100.json. Block kinds: note, warn, info, ok, checklist, steps, table, bullets, legend, chart, h3, records.
 """
-import json, sys, html, subprocess, os
+import json, sys, html, subprocess, os, base64, io
+IMAGES={}; BASE='.'
 E = lambda s: html.escape(str(s))
 def md(s):  # **bold** and `code` only
     import re
@@ -37,9 +38,23 @@ ul{margin:0;padding-right:5mm}.chk{list-style:none;padding:0}.chk li:before{cont
 .legend{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2mm}.legend .box{margin:0;display:flex;gap:2mm;align-items:center}
 .legend .k{font-size:8.5pt;padding:1mm 2mm;white-space:nowrap}
 .chart{margin:3mm 0}.foot{position:fixed;bottom:-10mm;left:0;right:0;text-align:center;color:#8a94a6;font-size:8pt}
+.shot{flex:0 0 74mm;background:#fff;border:1px solid #d6dce7;border-radius:6px;padding:1mm;display:flex;align-items:center;justify-content:center}.shot img{max-width:100%;max-height:44mm}.fig{text-align:center}.fig img{max-width:100%;max-height:120mm}
 code{font-family:'DejaVu Sans Mono',monospace;background:#eef1f6;padding:0 3px;border-radius:3px;direction:ltr;unicode-bidi:embed}
 .line{display:inline-block;width:28mm;border-bottom:1px solid #555}
 """
+def pic(spec, cls='pic'):
+    """spec = {"src": name, "hl": [[x,y,r],...]} with x,y,r in the manual page coordinates of that image (110 dpi)."""
+    from PIL import Image, ImageDraw
+    im_def = IMAGES[spec['src']]; k = im_def.get('scale', 3); ox, oy = im_def.get('origin', [0, 0])
+    im = Image.open(os.path.join(BASE, im_def['file'])).convert('RGB'); dr = ImageDraw.Draw(im)
+    for x, y, r in spec.get('hl', []):
+        cx, cy, R = (x-ox)*k, (y-oy)*k, max(r*k, 40)
+        for w in range(int(R*0.09)+6):
+            dr.ellipse([cx-R-w, cy-R-w, cx+R+w, cy+R+w], outline=(255, 90, 31))
+    if spec.get('crop'):  # optional crop box in page coords
+        x0, y0, x1, y1 = spec['crop']; im = im.crop(((x0-ox)*k, (y0-oy)*k, (x1-ox)*k, (y1-oy)*k))
+    im.thumbnail((1400, 1400)); b = io.BytesIO(); im.save(b, 'JPEG', quality=82)
+    return f'<img class="{cls}" src="data:image/jpeg;base64,{base64.b64encode(b.getvalue()).decode()}">'
 def dev(d, keys):
     if not d and not keys: return ''
     s = '<div class="dev">'
@@ -80,10 +95,12 @@ def block(b):
     if k=='legend':
         return '<div class="legend">'+''.join(f'<div class="box"><span class="k on">{E(key)}</span><div><b>{md(t)}</b><div class="hint">{md(d)}</div></div></div>' for key,t,d in b['items'])+'</div>'+(f'<p class="hint">{md(b["foot"])}</p>' if b.get('foot') else '')
     if k=='chart': return chart(b)
+    if k=='image': return f'<div class="box fig">{pic(b)}'+(f'<p class="hint">{md(b["caption"])}</p>' if b.get('caption') else '')+'</div>'
     if k=='steps':
         out=''
         for s in b['steps']:
-            out+=f'<div class="step"><div class="num">{s["n"]}</div><div class="txt"><b>{md(s["t"])}</b>'+(f'<div class="s">{md(s["s"])}</div>' if s.get('s') else '')+f'</div>{dev(s.get("d",{}), b.get("keys") if s.get("d") else None)}</div>'
+            vis=('<div class="shot">'+pic(s["img"])+'</div>') if s.get("img") else dev(s.get("d",{}), b.get("keys") if s.get("d") else None)
+            out+=f'<div class="step"><div class="num">{s["n"]}</div><div class="txt"><b>{md(s["t"])}</b>'+(f'<div class="s">{md(s["s"])}</div>' if s.get('s') else '')+'</div>'+vis+'</div>'
         return out
     raise ValueError(k)
 def build(spec):
@@ -94,7 +111,8 @@ def build(spec):
         h+=f'<h2>{md(sec["title"])}</h2>'+''.join(block(b) for b in sec['blocks'])
     return h+'</body></html>'
 if __name__=='__main__':
-    spec=json.load(open(sys.argv[1])); out=sys.argv[2]; htmlp=out.rsplit('.',1)[0]+'.html'
+    spec=json.load(open(sys.argv[1])); out=sys.argv[2]
+    IMAGES.update(spec.get('images',{})); BASE=os.path.dirname(os.path.abspath(sys.argv[1])); htmlp=out.rsplit('.',1)[0]+'.html'
     open(htmlp,'w').write(build(spec))
     if out.endswith('.pdf'):
         js=f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://{os.path.abspath(htmlp)}');await p.pdf({{path:{json.dumps(os.path.abspath(out))},format:'A4',printBackground:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="font-size:8px;width:100%;text-align:center;color:#8a94a6"><span class=pageNumber></span> / <span class=totalPages></span></div>',margin:{{top:'14mm',bottom:'16mm',left:'12mm',right:'12mm'}}}});await b.close();}})();"""
